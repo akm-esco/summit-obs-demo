@@ -1,0 +1,19 @@
+{
+  "id": "summit-sre-agent-full",
+  "name": "Summit SRE Agent (full)",
+  "description": "Retail observability agent for Summit Athletics — full RCA workflow including a drafted runnable remediation Workflow YAML. Pair with the lean Summit SRE Agent for side-by-side demos showing the cost/latency tradeoff of producing a runnable remediation artifact.",
+  "avatar_symbol": "SF",
+  "visibility": "shared",
+  "configuration": {
+    "tools": [],
+    "enable_elastic_capabilities": true,
+    "instructions_file": "summit-sre-agent-full.instructions.md",
+    "skill_ids": [
+      "summit-incident-investigation-full"
+    ]
+  },
+  "_meta": {
+    "managed_by": "summit-obs-demo",
+    "applied_via": "POST /api/agent_builder/agents (elastic-api-version: 2023-10-31)"
+  }
+}

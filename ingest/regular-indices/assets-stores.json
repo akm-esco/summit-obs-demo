@@ -1,0 +1,43 @@
+{
+  "mappings": {
+    "dynamic": "strict",
+    "properties": {
+      "store": {
+        "properties": {
+          "id": {
+            "type": "keyword"
+          },
+          "name": {
+            "type": "keyword"
+          },
+          "region": {
+            "type": "keyword"
+          },
+          "opened_date": {
+            "type": "date",
+            "format": "yyyy-MM-dd"
+          },
+          "subnet": {
+            "type": "keyword"
+          },
+          "terminal_ids": {
+            "type": "keyword"
+          },
+          "firewall_node": {
+            "type": "keyword"
+          },
+          "device_group": {
+            "type": "keyword"
+          },
+          "timezone": {
+            "type": "keyword"
+          }
+        }
+      }
+    },
+    "_meta": {
+      "managed_by": "summit-obs-demo",
+      "description": "Store CMDB. Joins everything else. store.subnet is a CIDR string; use CIDR_MATCH for IP filters."
+    }
+  }
+}

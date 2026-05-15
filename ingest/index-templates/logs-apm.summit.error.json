@@ -1,0 +1,109 @@
+{
+  "index_patterns": [
+    "logs-apm.summit.error-*"
+  ],
+  "data_stream": {},
+  "priority": 200,
+  "template": {
+    "mappings": {
+      "dynamic": true,
+      "properties": {
+        "@timestamp": {
+          "type": "date"
+        },
+        "data_stream": {
+          "properties": {
+            "type": {
+              "type": "constant_keyword",
+              "value": "logs"
+            },
+            "dataset": {
+              "type": "constant_keyword"
+            },
+            "namespace": {
+              "type": "constant_keyword"
+            }
+          }
+        },
+        "processor": {
+          "properties": {
+            "event": {
+              "type": "keyword"
+            }
+          }
+        },
+        "service": {
+          "properties": {
+            "name": {
+              "type": "keyword"
+            },
+            "environment": {
+              "type": "keyword"
+            }
+          }
+        },
+        "agent": {
+          "properties": {
+            "name": {
+              "type": "keyword"
+            }
+          }
+        },
+        "error": {
+          "properties": {
+            "id": {
+              "type": "keyword"
+            },
+            "stack_trace": {
+              "type": "text"
+            },
+            "exception": {
+              "type": "nested",
+              "properties": {
+                "type": {
+                  "type": "keyword"
+                },
+                "message": {
+                  "type": "text"
+                },
+                "stacktrace": {
+                  "type": "nested",
+                  "properties": {
+                    "function": {
+                      "type": "keyword"
+                    },
+                    "library_frame": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "transaction": {
+          "properties": {
+            "id": {
+              "type": "keyword"
+            }
+          }
+        },
+        "trace": {
+          "properties": {
+            "id": {
+              "type": "keyword"
+            }
+          }
+        },
+        "labels": {
+          "type": "object",
+          "dynamic": true
+        }
+      }
+    }
+  },
+  "_meta": {
+    "managed_by": "summit-obs-demo",
+    "description": "APM-style errors mirrored into a custom data stream"
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "description": "Parse edge-fw syslog text into ECS + fw.* fields. Handles TRAFFIC, THREAT, CONFIG, SYSTEM. Unrecognized lines fall through with only @timestamp + message.",
+  "processors": [
+    {
+      "set": {
+        "field": "event.dataset",
+        "value": "network.firewall"
+      }
+    },
+    {
+      "set": {
+        "field": "observer.vendor",
+        "value": "summit-edge-fw"
+      }
+    },
+    {
+      "set": {
+        "field": "observer.product",
+        "value": "edge-fw"
+      }
+    },
+
+    {
+      "grok": {
+        "field": "message",
+        "patterns": [
+          "<%{NUMBER:_pri}>%{NUMBER:_v} %{TIMESTAMP_ISO8601:_recv} %{HOSTNAME:observer.name} edge-fw %{WORD:fw.log_type} %{GREEDYDATA:_payload}"
+        ],
+        "ignore_failure": true,
+        "ignore_missing": true
+      }
+    },
+
+    {
+      "json": {
+        "if": "ctx?._payload != null",
+        "field": "_payload",
+        "target_field": "_p",
+        "ignore_failure": true
+      }
+    },
+
+    {
+      "date": {
+        "if": "ctx?._p?.gen_time != null",
+        "field": "_p.gen_time",
+        "target_field": "fw.generated_time",
+        "formats": ["ISO8601"],
+        "ignore_failure": true
+      }
+    },
+
+    {
+      "date": {
+        "if": "ctx?._p?.gen_time != null",
+        "field": "_p.gen_time",
+        "target_field": "@timestamp",
+        "formats": ["ISO8601"],
+        "ignore_failure": true
+      }
+    },
+
+    { "rename": { "field": "_p.src",            "target_field": "fw.src_ip",         "ignore_missing": true } },
+    { "rename": { "field": "_p.dst",            "target_field": "fw.dst_ip",         "ignore_missing": true } },
+    { "rename": { "field": "_p.sport",          "target_field": "fw.src_port",       "ignore_missing": true } },
+    { "rename": { "field": "_p.dport",          "target_field": "fw.dst_port",       "ignore_missing": true } },
+    { "rename": { "field": "_p.app",            "target_field": "fw.app",            "ignore_missing": true } },
+    { "rename": { "field": "_p.rule",           "target_field": "fw.rule",           "ignore_missing": true } },
+    { "rename": { "field": "_p.action",         "target_field": "fw.action",         "ignore_missing": true } },
+    { "rename": { "field": "_p.zone_from",      "target_field": "fw.zone_from",      "ignore_missing": true } },
+    { "rename": { "field": "_p.zone_to",        "target_field": "fw.zone_to",        "ignore_missing": true } },
+    { "rename": { "field": "_p.device_group",   "target_field": "fw.device_group",   "ignore_missing": true } },
+    { "rename": { "field": "_p.bytes_sent",     "target_field": "fw.bytes_sent",     "ignore_missing": true } },
+    { "rename": { "field": "_p.bytes_received", "target_field": "fw.bytes_received", "ignore_missing": true } },
+    { "rename": { "field": "_p.session",        "target_field": "fw.session_id",     "ignore_missing": true } },
+    { "rename": { "field": "_p.subtype",        "target_field": "fw.subtype",        "ignore_missing": true } },
+    { "rename": { "field": "_p.admin_user",     "target_field": "fw.admin_user",     "ignore_missing": true } },
+    { "rename": { "field": "_p.config_path",    "target_field": "fw.config_path",    "ignore_missing": true } },
+    { "rename": { "field": "_p.rule_target",    "target_field": "fw.rule_target",    "ignore_missing": true } },
+    { "rename": { "field": "_p.threat_id",      "target_field": "fw.threat_id",      "ignore_missing": true } },
+    { "rename": { "field": "_p.threat_name",    "target_field": "fw.threat_name",    "ignore_missing": true } },
+    { "rename": { "field": "_p.severity",       "target_field": "fw.severity",       "ignore_missing": true } },
+    { "rename": { "field": "_p.message",        "target_field": "fw.system_message", "ignore_missing": true } },
+    { "rename": { "field": "_p.commit_message", "target_field": "_commit_message",   "ignore_missing": true } },
+    { "rename": { "field": "_p.proto",          "target_field": "_proto",            "ignore_missing": true } },
+    { "rename": { "field": "_p.sni",            "target_field": "_sni",              "ignore_missing": true } },
+    { "rename": { "field": "_p.tls_handshake_ms", "target_field": "tls.handshake.duration_ms", "ignore_missing": true } },
+    { "rename": { "field": "_p.duration_ms",    "target_field": "event.duration",    "ignore_missing": true } },
+
+    { "convert": { "field": "fw.src_port",                "type": "integer", "ignore_missing": true, "ignore_failure": true } },
+    { "convert": { "field": "fw.dst_port",                "type": "integer", "ignore_missing": true, "ignore_failure": true } },
+    { "convert": { "field": "fw.bytes_sent",              "type": "long",    "ignore_missing": true, "ignore_failure": true } },
+    { "convert": { "field": "fw.bytes_received",          "type": "long",    "ignore_missing": true, "ignore_failure": true } },
+    { "convert": { "field": "fw.session_id",              "type": "long",    "ignore_missing": true, "ignore_failure": true } },
+    { "convert": { "field": "event.duration",             "type": "long",    "ignore_missing": true, "ignore_failure": true } },
+    { "convert": { "field": "tls.handshake.duration_ms",  "type": "long",    "ignore_missing": true, "ignore_failure": true } },
+
+    { "set":   { "if": "ctx?.fw?.src_ip != null",   "field": "source.ip",      "copy_from": "fw.src_ip" } },
+    { "set":   { "if": "ctx?.fw?.dst_ip != null",   "field": "destination.ip", "copy_from": "fw.dst_ip" } },
+    { "set":   { "if": "ctx?.fw?.src_port != null", "field": "source.port",      "copy_from": "fw.src_port" } },
+    { "set":   { "if": "ctx?.fw?.dst_port != null", "field": "destination.port", "copy_from": "fw.dst_port" } },
+    { "set":   { "if": "ctx?._proto != null",       "field": "network.transport", "copy_from": "_proto" } },
+    { "set":   { "if": "ctx?._sni != null && ctx._sni != ''", "field": "destination.domain", "copy_from": "_sni" } },
+
+    {
+      "script": {
+        "if": "ctx?.fw?.bytes_sent != null || ctx?.fw?.bytes_received != null",
+        "lang": "painless",
+        "source": "long s = ctx.fw.bytes_sent != null ? ((Number)ctx.fw.bytes_sent).longValue() : 0L; long r = ctx.fw.bytes_received != null ? ((Number)ctx.fw.bytes_received).longValue() : 0L; if (ctx.network == null) { ctx.network = [:]; } ctx.network.bytes = s + r;"
+      }
+    },
+
+    {
+      "set": {
+        "if": "ctx?.fw?.log_type == 'TRAFFIC' && ctx?.fw?.action != null",
+        "field": "event.action",
+        "copy_from": "fw.action"
+      }
+    },
+    {
+      "set": {
+        "if": "ctx?.fw?.log_type == 'TRAFFIC' && ctx?.fw?.rule != null",
+        "field": "rule.name",
+        "copy_from": "fw.rule"
+      }
+    },
+
+    {
+      "set": {
+        "if": "ctx?.fw?.log_type != null",
+        "field": "event.kind",
+        "value": "event"
+      }
+    },
+
+    {
+      "rename": {
+        "if": "ctx?.fw?.log_type == 'CONFIG' && ctx?._commit_message != null",
+        "field": "_commit_message",
+        "target_field": "firewall.config.commit_message"
+      }
+    },
+
+    { "remove": { "field": "_pri",     "ignore_missing": true } },
+    { "remove": { "field": "_v",       "ignore_missing": true } },
+    { "remove": { "field": "_recv",    "ignore_missing": true } },
+    { "remove": { "field": "_payload", "ignore_missing": true } },
+    { "remove": { "field": "_p",       "ignore_missing": true } },
+    { "remove": { "field": "_proto",   "ignore_missing": true } },
+    { "remove": { "field": "_sni",     "ignore_missing": true } },
+    { "remove": { "field": "_commit_message", "ignore_missing": true } }
+  ],
+  "on_failure": [
+    {
+      "set": {
+        "field": "event.kind",
+        "value": "event"
+      }
+    },
+    {
+      "set": {
+        "field": "error.message",
+        "value": "{{ _ingest.on_failure_message }}"
+      }
+    }
+  ],
+  "_meta": {
+    "managed_by": "summit-obs-demo"
+  }
+}

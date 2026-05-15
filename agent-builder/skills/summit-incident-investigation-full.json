@@ -1,0 +1,13 @@
+{
+  "id": "summit-incident-investigation-full",
+  "name": "Summit incident investigation - full",
+  "description": "Full cross-source RCA playbook for retail incidents at Summit Athletics \u2014 KI search across 5 streams + drill-in via ES|QL, store/subnet localization, smoking-gun discovery in firewall config commits, blast-radius assessment, runbook citation, visualizations, AND a drafted runnable Workflow YAML for remediation. Use when investigating outages, customer-reported issues, anomalies, error spikes, or any cross-source observability question and a runnable remediation workflow is desired.",
+  "tool_ids": [
+    "platform.streams.sig_events.ki_search",
+    "platform.core.execute_esql",
+    "platform.core.search",
+    "platform.core.create_visualization",
+    "platform.workflows.workflow_set_yaml"
+  ],
+  "content_file": "summit-incident-investigation-full.skill.md"
+}

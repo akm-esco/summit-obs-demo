@@ -1,0 +1,13 @@
+{
+  "id": "summit-incident-investigation-lean",
+  "name": "Summit incident investigation - lean",
+  "description": "Flow-only investigation playbook for Summit retail infrastructure incidents. Tells the agent to check KIs first, fall back to streams + reference data if no KIs match, and produce a summary with visualizations, hypothesis/evidence, and a remediation workflow YAML. Contains no field- or schema-level guidance — the agent must derive that from KIs or by sampling.",
+  "tool_ids": [
+    "platform.streams.sig_events.ki_search",
+    "platform.streams.query_documents",
+    "platform.core.execute_esql",
+    "platform.core.search",
+    "platform.core.create_visualization"
+  ],
+  "content_file": "summit-incident-investigation-lean.skill.md"
+}

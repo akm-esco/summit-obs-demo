@@ -1,0 +1,19 @@
+{
+  "id": "summit-sre-agent",
+  "name": "Summit SRE Agent",
+  "description": "Retail observability agent for Summit Athletics \u2014 investigates incidents across POS, web, APM, and network telemetry to identify root cause, propose remediation workflows, and assess blast radius",
+  "avatar_symbol": "SR",
+  "visibility": "shared",
+  "configuration": {
+    "tools": [],
+    "enable_elastic_capabilities": true,
+    "instructions_file": "summit-sre-agent.instructions.md",
+    "skill_ids": [
+      "summit-incident-investigation"
+    ]
+  },
+  "_meta": {
+    "managed_by": "summit-obs-demo",
+    "applied_via": "POST /api/agent_builder/agents (elastic-api-version: 2023-10-31)"
+  }
+}

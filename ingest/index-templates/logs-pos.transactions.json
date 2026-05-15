@@ -1,0 +1,95 @@
+{
+  "index_patterns": [
+    "logs-pos.transactions-*"
+  ],
+  "data_stream": {},
+  "priority": 200,
+  "template": {
+    "mappings": {
+      "dynamic": true,
+      "properties": {
+        "@timestamp": {
+          "type": "date"
+        },
+        "event": {
+          "properties": {
+            "dataset": {
+              "type": "keyword"
+            },
+            "kind": {
+              "type": "keyword"
+            },
+            "outcome": {
+              "type": "keyword"
+            },
+            "duration": {
+              "type": "long"
+            }
+          }
+        },
+        "service": {
+          "properties": {
+            "name": {
+              "type": "keyword"
+            }
+          }
+        },
+        "transaction": {
+          "properties": {
+            "id": {
+              "type": "keyword"
+            },
+            "type": {
+              "type": "keyword"
+            }
+          }
+        },
+        "pos": {
+          "properties": {
+            "terminal_id": {
+              "type": "keyword"
+            },
+            "cashier_id": {
+              "type": "keyword"
+            },
+            "amount": {
+              "type": "keyword"
+            },
+            "amount_cents": {
+              "type": "long"
+            },
+            "currency": {
+              "type": "keyword"
+            },
+            "payment_method": {
+              "type": "keyword"
+            },
+            "gateway_host": {
+              "type": "keyword"
+            }
+          }
+        },
+        "terminal_id": {
+          "type": "keyword"
+        },
+        "duration_ms": {
+          "type": "long"
+        },
+        "error": {
+          "properties": {
+            "code": {
+              "type": "keyword"
+            },
+            "message": {
+              "type": "text"
+            }
+          }
+        }
+      }
+    }
+  },
+  "_meta": {
+    "managed_by": "summit-obs-demo",
+    "description": "POS business events. Legacy + dual-write + new ECS schema variants. Money is dual: pos.amount string, pos.amount_cents int."
+  }
+}

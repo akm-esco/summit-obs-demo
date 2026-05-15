@@ -1,0 +1,13 @@
+{
+  "id": "summit-incident-investigation",
+  "name": "Summit incident investigation",
+  "description": "Cross-source RCA playbook for retail incidents at Summit Athletics. Use when investigating outages, customer-reported issues, anomalies, error spikes, latency degradation, or any cross-source observability question. Walks through Knowledge-Indicator search across all five streams, store/subnet localization, smoking-gun discovery in firewall config commits, blast-radius assessment, runbook citation, visualizations, and remediation workflow YAML drafting.",
+  "tool_ids": [
+    "platform.streams.sig_events.ki_search",
+    "platform.streams.query_documents",
+    "platform.core.execute_esql",
+    "platform.core.search",
+    "platform.core.create_visualization"
+  ],
+  "content_file": "summit-incident-investigation.skill.md"
+}

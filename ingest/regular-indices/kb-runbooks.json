@@ -1,0 +1,37 @@
+{
+  "mappings": {
+    "dynamic": "strict",
+    "properties": {
+      "id": {
+        "type": "keyword"
+      },
+      "title": {
+        "type": "text"
+      },
+      "body": {
+        "type": "text",
+        "fields": {
+          "semantic": {
+            "type": "semantic_text"
+          }
+        }
+      },
+      "tags": {
+        "type": "keyword"
+      },
+      "owner": {
+        "type": "keyword"
+      },
+      "last_updated": {
+        "type": "date"
+      },
+      "url": {
+        "type": "keyword"
+      }
+    },
+    "_meta": {
+      "managed_by": "summit-obs-demo",
+      "description": "Runbook KB corpus. body is text + semantic_text multi-field for semantic retrieval."
+    }
+  }
+}

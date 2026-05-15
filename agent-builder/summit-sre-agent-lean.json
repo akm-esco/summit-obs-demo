@@ -1,0 +1,12 @@
+{
+  "id": "summit-sre-agent-lean",
+  "name": "Summit SRE Agent - lean",
+  "description": "Retail observability agent for Summit Athletics with a flow-only skill and a system prompt that contains no field/schema briefing. Used to test how much of the cold-start cost the platform's KIs absorb when the agent is not pre-armed with schema knowledge.",
+  "avatar_symbol": "SL",
+  "visibility": "shared",
+  "configuration": {
+    "instructions_file": "summit-sre-agent-lean.instructions.md",
+    "tools": [],
+    "skill_ids": ["summit-incident-investigation-lean"]
+  }
+}

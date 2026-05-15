@@ -1,0 +1,193 @@
+{
+  "index_patterns": [
+    "logs-network.firewall-*"
+  ],
+  "data_stream": {},
+  "priority": 200,
+  "template": {
+    "settings": {
+      "index.default_pipeline": "logs-network.firewall@parse"
+    },
+    "mappings": {
+      "dynamic": true,
+      "properties": {
+        "@timestamp": {
+          "type": "date"
+        },
+        "message": {
+          "type": "text"
+        },
+        "event": {
+          "properties": {
+            "kind": {
+              "type": "keyword"
+            },
+            "action": {
+              "type": "keyword"
+            },
+            "duration": {
+              "type": "long"
+            },
+            "dataset": {
+              "type": "keyword"
+            }
+          }
+        },
+        "observer": {
+          "properties": {
+            "name": {
+              "type": "keyword"
+            },
+            "vendor": {
+              "type": "keyword"
+            },
+            "product": {
+              "type": "keyword"
+            }
+          }
+        },
+        "source": {
+          "properties": {
+            "ip": {
+              "type": "ip"
+            },
+            "port": {
+              "type": "integer"
+            }
+          }
+        },
+        "destination": {
+          "properties": {
+            "ip": {
+              "type": "ip"
+            },
+            "port": {
+              "type": "integer"
+            },
+            "domain": {
+              "type": "keyword"
+            }
+          }
+        },
+        "network": {
+          "properties": {
+            "transport": {
+              "type": "keyword"
+            },
+            "bytes": {
+              "type": "long"
+            }
+          }
+        },
+        "rule": {
+          "properties": {
+            "name": {
+              "type": "keyword"
+            }
+          }
+        },
+        "tls": {
+          "properties": {
+            "handshake": {
+              "properties": {
+                "duration_ms": {
+                  "type": "long"
+                }
+              }
+            }
+          }
+        },
+        "fw": {
+          "properties": {
+            "log_type": {
+              "type": "keyword"
+            },
+            "subtype": {
+              "type": "keyword"
+            },
+            "session_id": {
+              "type": "keyword"
+            },
+            "src_ip": {
+              "type": "ip"
+            },
+            "dst_ip": {
+              "type": "ip"
+            },
+            "src_port": {
+              "type": "integer"
+            },
+            "dst_port": {
+              "type": "integer"
+            },
+            "app": {
+              "type": "keyword"
+            },
+            "rule": {
+              "type": "keyword"
+            },
+            "action": {
+              "type": "keyword"
+            },
+            "zone_from": {
+              "type": "keyword"
+            },
+            "zone_to": {
+              "type": "keyword"
+            },
+            "device_group": {
+              "type": "keyword"
+            },
+            "bytes_sent": {
+              "type": "long"
+            },
+            "bytes_received": {
+              "type": "long"
+            },
+            "generated_time": {
+              "type": "date"
+            },
+            "admin_user": {
+              "type": "keyword"
+            },
+            "config_path": {
+              "type": "keyword"
+            },
+            "rule_target": {
+              "type": "keyword"
+            },
+            "threat_id": {
+              "type": "keyword"
+            },
+            "threat_name": {
+              "type": "keyword"
+            },
+            "severity": {
+              "type": "keyword"
+            }
+          }
+        },
+        "firewall": {
+          "properties": {
+            "config": {
+              "properties": {
+                "commit_message": {
+                  "type": "text",
+                  "fields": {
+                    "semantic": {
+                      "type": "semantic_text"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "_meta": {
+    "managed_by": "summit-obs-demo",
+    "description": "Firewall logs from GCS. Vendor-native fw.* fields alongside ECS. Two timestamps. semantic_text on firewall.config.commit_message."
+  }
+}

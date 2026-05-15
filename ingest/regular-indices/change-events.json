@@ -1,0 +1,60 @@
+{
+  "mappings": {
+    "dynamic": "strict",
+    "properties": {
+      "@timestamp": {
+        "type": "date"
+      },
+      "change": {
+        "properties": {
+          "id": {
+            "type": "keyword"
+          },
+          "title": {
+            "type": "text"
+          },
+          "wave_number": {
+            "type": "integer"
+          },
+          "status": {
+            "type": "keyword"
+          },
+          "scheduled_at": {
+            "type": "date"
+          },
+          "completed_at": {
+            "type": "date"
+          },
+          "firewall_node": {
+            "type": "keyword"
+          },
+          "device_group_target": {
+            "type": "keyword"
+          },
+          "security_profile": {
+            "type": "keyword"
+          },
+          "target_rule": {
+            "type": "keyword"
+          },
+          "affected_subnet_count": {
+            "type": "integer"
+          },
+          "cumulative_pct": {
+            "type": "integer"
+          },
+          "owner": {
+            "type": "keyword"
+          },
+          "ticket_url": {
+            "type": "keyword"
+          }
+        }
+      }
+    },
+    "_meta": {
+      "managed_by": "summit-obs-demo",
+      "description": "Change-management waves. Joins to firewall via change.firewall_node = observer.name and change.device_group_target = fw.device_group."
+    }
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "index_patterns": [
+    "logs-pos.terminal-*"
+  ],
+  "data_stream": {},
+  "priority": 200,
+  "template": {
+    "mappings": {
+      "dynamic": true,
+      "properties": {
+        "@timestamp": {
+          "type": "date"
+        },
+        "message": {
+          "type": "text",
+          "fields": {
+            "semantic": {
+              "type": "semantic_text"
+            }
+          }
+        },
+        "log": {
+          "properties": {
+            "level": {
+              "type": "keyword"
+            }
+          }
+        },
+        "event": {
+          "properties": {
+            "dataset": {
+              "type": "keyword"
+            },
+            "kind": {
+              "type": "keyword"
+            }
+          }
+        },
+        "service": {
+          "properties": {
+            "name": {
+              "type": "keyword"
+            }
+          }
+        },
+        "host": {
+          "properties": {
+            "name": {
+              "type": "keyword"
+            },
+            "hostname": {
+              "type": "keyword"
+            }
+          }
+        },
+        "pos": {
+          "properties": {
+            "transaction_id": {
+              "type": "keyword"
+            },
+            "gateway_host": {
+              "type": "keyword"
+            },
+            "amount": {
+              "type": "keyword"
+            },
+            "currency": {
+              "type": "keyword"
+            },
+            "duration_ms": {
+              "type": "long"
+            },
+            "outcome": {
+              "type": "keyword"
+            }
+          }
+        },
+        "txnId": {
+          "type": "keyword"
+        },
+        "gatewayHost": {
+          "type": "keyword"
+        },
+        "durationMs": {
+          "type": "long"
+        },
+        "result": {
+          "type": "keyword"
+        },
+        "errorCode": {
+          "type": "keyword"
+        },
+        "transactionId": {
+          "type": "keyword"
+        },
+        "amount": {
+          "type": "keyword"
+        },
+        "currency": {
+          "type": "keyword"
+        },
+        "gateway": {
+          "properties": {
+            "host": {
+              "type": "keyword"
+            },
+            "duration_ms": {
+              "type": "long"
+            },
+            "outcome": {
+              "type": "long"
+            }
+          }
+        },
+        "error": {
+          "properties": {
+            "code": {
+              "type": "keyword"
+            },
+            "message": {
+              "type": "text"
+            }
+          }
+        }
+      }
+    }
+  },
+  "_meta": {
+    "managed_by": "summit-obs-demo",
+    "description": "POS terminal logs with three coexisting schema generations and semantic_text on message"
+  }
+}
